@@ -35,4 +35,38 @@ describe('Test D0 Parsing', function() {
         expect(Object.keys(res)).to.deep.equal(['1-1:1.9.0', '1-1:1D', '1-1:7D', '1-1:30D']);
         expect(res['1-1:30D'].getValue(0)).to.deep.equal({value: 45.1, unit: 'kWh'});
     });
+
+    describe('Test identification message', function () {
+        function handleSignOn(message) {
+            var d0 = new D0Protocol({debug: 0}, function(err) {
+                throw err;
+            });
+            d0.communicationState = 2; // request was sent
+            if (!d0.checkMessage(Buffer.from(message))) return null;
+            d0.handleMessage(Buffer.from(message));
+            return d0;
+        }
+
+        it('accepts an identification with 26 characters', function () {
+            var d0 = handleSignOn('/ABC5DEFGHIJKLMNOPQRSTUVWXY\r\n');
+            expect(d0.deviceManufacturer).to.be.equal('ABC');
+            expect(d0.deviceIdentification).to.be.equal('DEFGHIJKLMNOPQRSTUVWXY');
+            expect(d0.commMode).to.be.equal('C');
+        });
+
+        it('accepts up to 32 characters', function () {
+            expect(handleSignOn('/ABC5' + 'X'.repeat(28) + '\r\n').deviceIdentification).to.be.equal('X'.repeat(28));
+            expect(handleSignOn('/ABC5' + 'X'.repeat(29) + '\r\n')).to.be.null;
+        });
+
+        it('does not accept the echo of a request with a long device address', function () {
+            expect(handleSignOn('/?!\r\n')).to.be.null;
+            expect(handleSignOn('/?1234567890123456789012345!\r\n')).to.be.null;
+            expect(handleSignOn('/21234567890123456789012345!\r\n')).to.be.null; // protocolD0SignOnMessage = 2
+        });
+
+        it('does not accept a long data line which contains a slash', function () {
+            expect(handleSignOn('0-0:96.13.1(ab/3031203631203831203938)\r\n')).to.be.null;
+        });
+    });
 });

@@ -143,6 +143,7 @@ Please send me an info on devices where you have used the library successfully a
 
 ## Changelog
 ### __WORK IN PROGRESS__
+* (Schimi1983) D0Protocol: Allow longer identification messages (up to 32 instead of 22 characters)
 * (Schimi1983) D0Protocol: Support the non-standard OBIS IDs 1D, 7D and 30D (energy of the last days, e.g. Elster AS1440)
 * (Schimi1983) SmlProtocol: Input encodings "utf-8" and "base64" are working, no lost messages with "ascii" when several messages are received in a row
 
