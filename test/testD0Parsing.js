@@ -22,4 +22,17 @@ describe('Test D0 Parsing', function() {
         expect(lastErr.message.indexOf('Error while parsing D0 content: ignore content before linebreak Error: Invalid Obis String')).to.not.equal(-1);
         expect(lastData).to.be.null;
     });
+
+    it('Test energy of the last days (Elster AS1440)', function () {
+        var errors = [];
+        var d0 = new D0Protocol({debug: 0}, function(err) {
+            errors.push(err);
+        });
+
+        var res = d0.prepareResult('1-1:1.9.0(00012.3*kWh)\r\n1-1:1D(00001.5*kWh)\r\n1-1:7D(00010.5*kWh)\r\n1-1:30D(00045.1*kWh)\r\n');
+
+        expect(errors).to.be.empty;
+        expect(Object.keys(res)).to.deep.equal(['1-1:1.9.0', '1-1:1D', '1-1:7D', '1-1:30D']);
+        expect(res['1-1:30D'].getValue(0)).to.deep.equal({value: 45.1, unit: 'kWh'});
+    });
 });

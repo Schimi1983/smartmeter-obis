@@ -52,6 +52,17 @@ describe('Test ObisMeasurement', function() {
         expect(function() {new ObisMeasurement('INVALID');}).to.throw(Error,/Invalid Obis String INVALID/);
     });
 
+    it('Test energy of the last days (Elster AS1440)', function () {
+        expect(new ObisMeasurement('1-1:30D').idToString()).to.be.equal('1-1:30D');
+        expect(new ObisMeasurement('1-1:7D', 2).idToString()).to.be.equal('1-1:7D');
+        expect(new ObisMeasurement('1D').idToString()).to.be.equal('1D');
+        expect(new ObisMeasurement('1D', 1).idToString()).to.be.equal('1-0:1D');
+        expect(new ObisMeasurement('1-1:30D').idToString('base')).to.be.equal('30D');
+
+        expect(function() {new ObisMeasurement('D');}).to.throw(Error,/Invalid Obis String D/);
+        expect(function() {new ObisMeasurement('1-1:30X');}).to.throw(Error,/Invalid Obis String 1-1:30X/);
+    });
+
     it('Test Value Functions', function () {
         var obis = new ObisMeasurement('1.8.1*255');
         obis.addValue(123456.78, 30);

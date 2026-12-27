@@ -1,6 +1,7 @@
 export declare class ObisMeasurement {
     medium: number;
     channel: number;
+    /** a string for the non-standard IDs 1D, 7D and 30D (energy of the last days) */
     measurement: number;
     measureType: number;
     tariffRate: number;
@@ -20,6 +21,7 @@ export declare class ObisMeasurement {
 
     getChannel(): number;
 
+    /** a string for the non-standard IDs 1D, 7D and 30D (energy of the last days) */
     getMeasurement(): number;
 
     getMeasureType(): number;

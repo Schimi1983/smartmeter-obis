@@ -20,5 +20,8 @@ describe('Test ObisNames', function() {
         expect(ObisNames.resolveObisName(new ObisMeasurement('6-0:1.8.1'), 'en').obisName).to.be.equal('Heat (T1)');
         expect(ObisNames.resolveObisName(new ObisMeasurement('6.28', 6), 'en').obisName).to.be.equal('Temperature return Nb');
         expect(ObisNames.resolveObisName(new ObisMeasurement('6.28*01', 6), 'en').obisName).to.be.equal('Temperature return Nb previous Year');
+
+        expect(ObisNames.resolveObisName(new ObisMeasurement('1-1:30D'), 'en').obisName).to.be.equal('Energy last 30 days');
+        expect(ObisNames.resolveObisName(new ObisMeasurement('1D', 1), 'de').obisName).to.be.equal('Energie letzter Tag');
     });
 });
